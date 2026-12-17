@@ -1,0 +1,509 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reto 5 · Guía del estudiante — Equipo comprometido</title>
+<style>
+:root{--bg:#f3f6fc;--bg2:#eaf0fa;--panel:#fff;--panel2:#eef3fb;--ink:#17233b;--mut:#5a6b86;--acc:#2f6bff;--acc2:#7a3cff;--ok:#10a37f;--warn:#c77700;--bad:#d93b3b;--line:#dce4f1;--chip:#e9f0fc;--code:#0f1726;--codeink:#d7e3ff;--shadow:0 8px 24px rgba(30,50,90,.08)}
+.dark{--bg:#0d1320;--bg2:#0a0f1a;--panel:#141d2e;--panel2:#1b263c;--ink:#e9eff8;--mut:#9fb0c8;--acc:#5f97ff;--acc2:#9a74ff;--ok:#39d6a2;--warn:#ffbc54;--bad:#ff7d7d;--line:#263347;--chip:#213049;--code:#070d18;--codeink:#cfe0ff;--shadow:0 10px 30px rgba(0,0,0,.4)}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(170deg,var(--bg),var(--bg2));color:var(--ink);font-family:"Segoe UI",system-ui,Arial,sans-serif;line-height:1.65}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.top{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar{max-width:1060px;margin:0 auto;display:flex;gap:12px;align-items:center;padding:11px 18px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:11px;font-weight:800}
+.logo .m{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff;display:grid;place-items:center;font-weight:900;box-shadow:var(--shadow)}
+.logo small{display:block;color:var(--mut);font-weight:600;font-size:11px}
+.sp{flex:1}.nav a{color:var(--mut);font-size:13px;font-weight:600;margin:0 7px}
+.htabs{display:flex;gap:8px}
+.htab{display:flex;align-items:center;gap:6px;background:var(--chip);border:1px solid var(--line);color:var(--mut);border-radius:11px;padding:7px 14px;font-weight:800;font-size:13px;cursor:pointer;transition:.18s}
+.htab:hover{border-color:var(--acc)}
+.htab.est.on{background:#dceafe;color:#1659c7;border-color:#7fb0ff;box-shadow:0 0 0 2px rgba(47,107,255,.18)}
+.htab.doc.on{background:#ffe8c9;color:#a85f00;border-color:#ffbe6e;box-shadow:0 0 0 2px rgba(199,119,0,.18)}
+.dark .htab.est.on{background:color-mix(in srgb,#5f97ff 26%,transparent);color:#cfe0ff;border-color:#5f97ff}
+.dark .htab.doc.on{background:color-mix(in srgb,#ffbc54 26%,transparent);color:#ffe0b0;border-color:#ffbc54}
+.shx{flex:1}
+.done{background:var(--chip);border:1px solid var(--line);color:var(--mut);border-radius:999px;padding:7px 13px;font-weight:800;font-size:12.5px;cursor:pointer;white-space:nowrap;transition:.18s}
+.done:hover{border-color:var(--ok)}
+.done.ok{background:color-mix(in srgb,var(--ok) 20%,transparent);color:var(--ok);border-color:color-mix(in srgb,var(--ok) 55%,transparent)}
+.progwrap{display:flex;align-items:center;gap:12px;margin-top:10px}
+.progchip{background:var(--chip);border:1px solid var(--line);border-radius:999px;padding:5px 13px;font-weight:800;font-size:12.5px;color:var(--acc)}
+.progbar{flex:1;height:9px;background:var(--chip);border-radius:999px;overflow:hidden;max-width:360px}
+.progbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--acc),var(--acc2));transition:width .3s}
+.simple{background:color-mix(in srgb,var(--ok) 10%,transparent);border-left:4px solid var(--ok);border-radius:9px;padding:10px 14px;margin:12px 0 2px;font-size:13.5px}
+.simple b{color:var(--ok)}
+.howto{background:color-mix(in srgb,var(--acc) 8%,transparent);border:1px solid color-mix(in srgb,var(--acc) 35%,transparent);border-radius:12px;padding:14px 16px;margin:12px 0}
+.howto h5{margin:0 0 6px;font-size:14px;color:var(--acc)}
+.howto ol{margin:6px 0 0;padding-left:20px}.howto li{margin:7px 0}
+.howto .mini{display:inline-block;background:var(--chip);border:1px solid var(--line);border-radius:6px;padding:0 6px;font-size:11.5px;font-weight:700;color:var(--mut);margin-right:4px}
+.btn{background:var(--chip);border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:7px 12px;font-size:13px;font-weight:700;cursor:pointer}
+.wrap{max-width:1060px;margin:0 auto;padding:0 18px 80px}
+.tabs{display:flex;gap:10px;margin:18px 0}
+.tab{flex:1;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;cursor:pointer;display:flex;gap:11px;align-items:center;font-weight:700;box-shadow:var(--shadow)}
+.tab.on{border-color:var(--acc);box-shadow:0 0 0 2px color-mix(in srgb,var(--acc) 30%,transparent),var(--shadow)}
+.tab .i{width:36px;height:36px;border-radius:10px;background:var(--chip);display:grid;place-items:center;font-size:18px}
+.hero{position:relative;background:radial-gradient(1200px 300px at 20% -10%,color-mix(in srgb,var(--acc) 22%,var(--panel)),var(--panel));border:1px solid var(--line);border-radius:22px;padding:30px 30px 26px;box-shadow:var(--shadow);overflow:hidden}
+.kick{display:inline-block;background:var(--chip);color:var(--acc);font-weight:800;font-size:11.5px;letter-spacing:.7px;text-transform:uppercase;border-radius:999px;padding:5px 12px}
+.hero h1{margin:14px 0 6px;font-size:30px;line-height:1.18}
+.hero .meta{color:var(--mut);font-size:14px}
+.modo{display:inline-block;margin-top:14px;font-size:12.5px;font-weight:800;border-radius:999px;padding:6px 13px}
+.modo.full{background:color-mix(in srgb,var(--ok) 20%,transparent);color:var(--ok)}
+.modo.stu{background:color-mix(in srgb,var(--warn) 22%,transparent);color:var(--warn)}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:11px;margin-top:20px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:13px;box-shadow:var(--shadow)}
+.kpi b{display:block;font-size:22px}.kpi span{color:var(--mut);font-size:12px}
+section{margin-top:38px}
+.slabel{color:var(--acc);font-weight:800;font-size:12px;letter-spacing:.7px;text-transform:uppercase}
+h2{font-size:23px;margin:5px 0 14px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px 22px;margin-top:14px;box-shadow:var(--shadow)}
+.toolgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+.toolc{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;box-shadow:var(--shadow)}
+.toolc .e{font-size:30px}.toolc h4{margin:8px 0 6px;font-size:16px}.toolc p{margin:0;font-size:13.5px;color:var(--mut)}
+table{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:8px;border-radius:10px;overflow:hidden}
+th{background:var(--acc);color:#fff;text-align:left;padding:9px 11px;font-size:12.5px}
+td{padding:9px 11px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:nth-child(even) td{background:var(--panel2)}
+.mono{font-family:ui-monospace,Consolas,monospace;font-size:12px;word-break:break-all}
+.qlist{counter-reset:q;padding:0;list-style:none}
+.qlist li{counter-increment:q;position:relative;padding:9px 0 9px 42px;border-bottom:1px solid var(--line)}
+.qlist li:before{content:counter(q);position:absolute;left:0;top:7px;width:28px;height:28px;background:var(--chip);color:var(--acc);border-radius:9px;display:grid;place-items:center;font-weight:800;font-size:13px}
+.step{background:var(--panel);border:1px solid var(--line);border-radius:16px;margin-top:16px;overflow:hidden;box-shadow:var(--shadow)}
+.sh{display:flex;gap:13px;align-items:center;padding:15px 20px;background:linear-gradient(90deg,var(--panel2),var(--panel));border-bottom:1px solid var(--line)}
+.sh .num{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff;display:grid;place-items:center;font-weight:800;flex:none}
+.sh h3{margin:0;font-size:17px}
+.toolbadge{display:inline-block;margin-top:2px;font-size:11px;color:var(--mut);background:var(--chip);border:1px solid var(--line);border-radius:999px;padding:1px 9px}
+.sb{padding:18px 20px}.sb ol,.sb ul{margin:8px 0;padding-left:20px}.sb li{margin:6px 0}
+code{background:var(--chip);border:1px solid var(--line);border-radius:5px;padding:1px 5px;font-family:ui-monospace,Consolas,monospace;font-size:12.5px}
+.code{position:relative;background:var(--code);color:var(--codeink);border-radius:11px;padding:27px 15px 13px;font-family:ui-monospace,Consolas,monospace;font-size:12.5px;white-space:pre-wrap;margin:12px 0}
+.code .lbl{position:absolute;top:7px;left:13px;font-size:10.5px;letter-spacing:.5px;color:#7fa0e0;text-transform:uppercase}
+.warn{background:color-mix(in srgb,var(--warn) 15%,transparent);border-left:4px solid var(--warn);border-radius:9px;padding:11px 15px;margin:12px 0;font-size:13.5px}
+.tip{background:color-mix(in srgb,var(--acc2) 13%,transparent);border-left:4px solid var(--acc2);border-radius:9px;padding:11px 15px;margin:12px 0;font-size:13.5px}
+.ans{background:color-mix(in srgb,var(--ok) 13%,transparent);border:1px solid color-mix(in srgb,var(--ok) 42%,transparent);border-radius:11px;padding:13px 15px;margin-top:14px;font-size:14px}
+.ans.hid{background:var(--panel2);border-style:dashed;color:var(--mut)}
+.ans .al{font-weight:800;color:var(--ok);margin-bottom:4px;font-size:13px}.ans.hid .al{color:var(--mut)}
+/* widgets */
+.widget{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:14px 0}
+.wtitle{font-weight:800;font-size:14.5px}.wsub{color:var(--mut);font-size:13px;margin:4px 0 10px}
+.winput{width:100%;padding:9px 12px;border:1px solid var(--line);border-radius:9px;background:var(--panel);color:var(--ink);font-size:14px}
+.whash{margin-top:10px;background:var(--code);color:var(--codeink);border-radius:9px;padding:11px 13px;font-size:12px}
+.wbtn{background:var(--acc);color:#fff;border:0;border-radius:9px;padding:9px 14px;font-weight:700;cursor:pointer;font-size:13px;margin-top:10px}
+.wrow{display:flex;gap:10px;flex-wrap:wrap}
+.wnote{margin-top:10px;font-size:13px;color:var(--mut)}
+.filecard{display:flex;gap:12px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:12px 14px;margin-top:6px}
+.ficon{font-size:34px}.fname{font-weight:700}.ftype{color:var(--mut);font-size:12.5px}
+.filecard.bad{border-color:color-mix(in srgb,var(--bad) 55%,transparent);background:color-mix(in srgb,var(--bad) 10%,var(--panel))}
+.netsvg,.archsvg{width:100%;height:auto;margin-top:6px}
+.nbox{fill:var(--panel);stroke:var(--line)}.nline{stroke:var(--line);stroke-width:2;stroke-dasharray:5 5}
+.nlbl{font-size:13px;font-weight:700;fill:var(--ink);text-anchor:middle}.nsub{font-size:10px;fill:var(--mut);text-anchor:middle}
+.ptxt{fill:#fff;font-size:11px;font-weight:800;text-anchor:middle}.pkt{opacity:0}
+.abox{fill:var(--panel);stroke:var(--line)}.abox2{fill:color-mix(in srgb,var(--bad) 12%,var(--panel));stroke:color-mix(in srgb,var(--bad) 45%,transparent)}
+.anet{fill:color-mix(in srgb,var(--acc) 8%,var(--panel));stroke:color-mix(in srgb,var(--acc) 40%,transparent);stroke-dasharray:6 4}
+.albl{font-size:13px;font-weight:700;fill:var(--ink);text-anchor:middle}.asub{font-size:10px;fill:var(--mut);text-anchor:middle}
+.aline{stroke:var(--acc);stroke-width:2}.adot{fill:var(--acc);animation:ping 1.8s ease-out infinite}
+@keyframes ping{0%{r:4;opacity:1}100%{r:16;opacity:0}}
+.mock{background:var(--code);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:14px 0}
+.mockbar{background:#1c2740;color:#cfe0ff;padding:8px 13px;font-size:12.5px;font-weight:700}
+.mockfilter{background:#0f1830;color:#9ec1ff;padding:7px 13px;font-size:12px;border-bottom:1px solid #27365a}
+.mockfilter .ftext{background:#16305a;border:1px solid #2f5aa0;border-radius:5px;padding:1px 8px}
+.mocktab{width:100%;border-collapse:collapse;color:#d7e3ff;font-size:12px}
+.mocktab td{padding:6px 10px;border-bottom:1px solid #20304f}
+.mocktab .mh td{background:#13203b;color:#9ec1ff;font-weight:700}
+.mocktab .hl td{background:color-mix(in srgb,#4f8cff 26%,#0f1726)}
+.mocktab .hl2 td{background:color-mix(in srgb,#8b5cff 26%,#0f1726)}
+.mockcap{color:#8fa6cf;font-size:11.5px;padding:8px 13px;background:#0c1322}
+.tree{padding:12px 14px;font-family:ui-monospace,Consolas,monospace;font-size:12.5px;color:#d7e3ff}
+.tl{padding:2px 0}.t1{padding-left:16px}.t2{padding-left:32px}.t3{padding-left:48px}.t4{padding-left:64px}
+.tl.hlt{color:#ffd27f}
+.dsc{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:17px 19px;margin-top:14px;box-shadow:var(--shadow)}
+.dsc h3{margin:0 0 8px;font-size:16px}
+figure{margin:0 0 10px}.shot{width:100%;border:1px solid var(--line);border-radius:10px;display:block}
+figcaption{color:var(--mut);font-size:11.5px;margin-top:4px;text-align:center}
+.tlwrap{position:relative;margin-top:8px;padding-left:28px}
+.tlwrap:before{content:"";position:absolute;left:9px;top:4px;bottom:4px;width:2px;background:var(--line)}
+.tli{position:relative;padding:6px 0 14px}
+.tli:before{content:"";position:absolute;left:-23px;top:9px;width:14px;height:14px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 4px color-mix(in srgb,var(--acc) 25%,transparent);animation:pulse 2s infinite}
+.tli b{color:var(--acc)}.tli .src{color:var(--mut);font-size:12px}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 4px color-mix(in srgb,var(--acc) 22%,transparent)}50%{box-shadow:0 0 0 7px color-mix(in srgb,var(--acc) 10%,transparent)}}
+.gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:11px;margin-top:12px}
+.gc{perspective:900px;min-height:118px;cursor:pointer}
+.gc .inner{position:relative;width:100%;height:100%;min-height:118px;transition:transform .5s;transform-style:preserve-3d}
+.gc.flip .inner{transform:rotateY(180deg)}
+.gc .face{position:absolute;inset:0;backface-visibility:hidden;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;justify-content:center;box-shadow:var(--shadow)}
+.gc .front b{color:var(--acc);font-size:15px}.gc .front small{color:var(--mut);font-size:11px;margin-top:6px}
+.gc .back{transform:rotateY(180deg);background:var(--panel2);font-size:12.5px}
+.dl{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.dl a{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-weight:700;font-size:13.5px;box-shadow:var(--shadow)}
+.foot{color:var(--mut);font-size:12.5px;text-align:center;margin-top:44px;border-top:1px solid var(--line);padding-top:18px}
+.hid{display:none}
+@media(max-width:780px){.cards{grid-template-columns:repeat(2,1fr)}.tabs,.toolgrid{flex-direction:column;grid-template-columns:1fr}}
+</style></head><body>
+<header class="top"><div class="bar">
+  <div class="logo"><div class="m">🔎</div><div>Reto 5 · Equipo comprometido<small>Digital Forensics 203028123 · UNAD</small></div></div>
+  <div class="htabs">
+    <button class="htab est on" data-p="est">🎓 Estudiante</button>
+    <button class="htab doc" data-p="doc">🛠️ Docente</button>
+  </div>
+  <div class="sp"></div>
+  <nav class="nav"><a href="#glosario">Glosario</a><a href="#descargas">Descargas</a><a href="#refs">Referencias</a></nav>
+  <button class="btn" id="theme">🌙 Oscuro</button>
+</div></header>
+<div class="wrap">
+
+  <div id="est">
+    <div class="hero">
+      <span class="kick">Reto 5 · Práctica simulada</span>
+      <h1>Análisis forense de un equipo comprometido y correlación con el tráfico de red</h1>
+      <div class="meta">Ing. Guillermo Otálora Luna · Maestría en Ciberseguridad · Caso RETO5-2026</div>
+      <div><span class="modo stu">Versión para el estudiante · respuestas ocultas</span></div>
+      <div class="cards">
+        <div class="kpi"><b>2</b><span>evidencias</span></div><div class="kpi"><b>7</b><span>preguntas</span></div>
+        <div class="kpi"><b>3</b><span>herramientas</span></div><div class="kpi"><b>75</b><span>puntos</span></div>
+      </div>
+    </div>
+
+    <section>
+      <div class="slabel">Antes de empezar</div><h2>Tres ideas que necesitas</h2>
+      <div class="panel">
+        <p><b>¿Qué es la informática forense?</b> Es investigar un incidente informático con método y pruebas, como un detective en una escena del crimen: no se adivina, se demuestra cada cosa con evidencia.</p>
+        <p><b>¿Qué es una imagen de disco?</b> Una copia exacta del disco del equipo, "sellada". Se analiza la copia para no tocar el original, igual que un perito trabaja sobre una fotocopia certificada.</p>
+        <p><b>¿Qué es un hash?</b> La huella digital de un archivo. Si el archivo cambia aunque sea un bit, su huella cambia por completo. Pruébalo aquí abajo en el paso 1.</p>
+        <div class="tip"><b>Muy importante:</b> el incidente <b>ya ocurrió</b>. Tú no repites el ataque ni descargas nada: recibes una <b>copia sellada</b> del disco y una grabación de la red, y buscas en ellas los rastros que dejó. Trabajas sobre la copia para no alterar el original, como un perito en una escena ya asegurada.</div>
+        <div class="howto" style="margin-top:14px"><h5>🧭 Cómo piensa un investigador (el método)</h5>
+        <p style="margin:0;font-size:13.5px">No empiezas sabiendo <b>nada</b>: ni la fecha, ni el nombre del archivo, ni quién lo hizo. Todo eso lo <b>descubres de las propias evidencias</b>, en este orden:</p>
+        <ol>
+        <li><b>Ubícate con la red (de ahí sale la fecha).</b> Abre <b>primero</b> la captura <code>EV-01</code> en Wireshark y filtra <code>http</code>. En segundos ves una <b>descarga (GET)</b> y un <b>envío (POST)</b> con su <b>fecha y hora exactas</b>, el <b>nombre del archivo</b> y la <b>IP del atacante</b>. Nadie te dio la fecha: la evidencia te la mostró. Ese es tu <b>ancla</b>.</li>
+        <li><b>Lleva el ancla al disco.</b> Con esa fecha/hora, la <b>línea de tiempo</b> (Timeline) de Autopsy te muestra qué cambió en el equipo en ese momento; con ese nombre, encuentras el archivo.</li>
+        <li><b>Cruza y confirma.</b> Cada hallazgo del disco lo verificas con la red (y al revés) y lo documentas con captura. Así no "adivinas": llegas por evidencia.</li></ol>
+        <p style="margin:8px 0 0;font-size:12.5px;color:var(--mut)">Por eso, aunque los pasos montan primero el disco, un buen primer vistazo es la captura de red: te orienta en segundos.</p></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="slabel">Lo que necesitas</div><h2>Herramientas y archivos</h2>
+      <div class="panel">
+        <h4 style="margin:0 0 8px">🧰 Programas a instalar (gratuitos)</h4>
+        <table><tr><th>Programa</th><th>¿Para qué?</th><th>Descarga</th></tr>
+          <tr><td>FTK Imager</td><td>Abrir y explorar la imagen del disco</td><td><a href="https://www.exterro.com/ftk-product-downloads" target="_blank">exterro.com</a></td></tr>
+          <tr><td>Autopsy</td><td>Análisis a fondo y línea de tiempo</td><td><a href="https://www.autopsy.com/download/" target="_blank">autopsy.com</a></td></tr>
+          <tr><td>Wireshark</td><td>Analizar el tráfico de red (.pcapng)</td><td><a href="https://www.wireshark.org/download.html" target="_blank">wireshark.org</a></td></tr>
+          <tr><td>7-Zip (opcional)</td><td>Abrir el ZIP recuperado</td><td><a href="https://www.7-zip.org/" target="_blank">7-zip.org</a></td></tr>
+        </table>
+        <h4 style="margin:16px 0 8px">📂 Archivos que debes descargar</h4>
+        <p style="margin:0 0 8px;color:var(--mut);font-size:13px">Las dos evidencias están en la carpeta de Drive del tutor: <a href="https://drive.google.com/drive/folders/1TtvS6Us_ijjCo0pc7zeB4eEzbITJ8qaq?usp=sharing" target="_blank"><b>Artefactos_Disco</b></a>.</p>
+        <table><tr><th>Archivo</th><th>Qué es</th><th>Dónde</th></tr>
+          <tr><td class="mono">LAB05_RED_GUILLE_20261217.pcapng</td><td>Tráfico de red (EV-01)</td><td>Drive · Artefactos_Disco</td></tr>
+          <tr><td class="mono">LAB05_DISCO_GUILLE_20261217.vmdk</td><td>Imagen del disco (EV-02, ~8,5 GB)</td><td>Drive · Artefactos_Disco</td></tr>
+          <tr><td class="mono">*.hashes.txt</td><td>Hashes para verificar integridad</td><td>Drive · Artefactos_Disco</td></tr>
+          <tr><td class="mono">GUIA_ESTUDIANTE_RETO5.docx</td><td>Esta guía en Word</td><td>Aula / sección Descargas</td></tr>
+          <tr><td class="mono">PLANTILLA_INFORME_RETO5.docx</td><td>Plantilla del informe (APA)</td><td>Aula / sección Descargas</td></tr>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <div class="slabel">El caso</div><h2>Qué vas a investigar</h2>
+      <div class="panel">
+        <p>El equipo de un empleado (usuario <code>cmendez</code>) se comportó raro tras abrir una "factura". Con las dos evidencias entregadas debes reconstruir el incidente y, <b>con pruebas</b>, confirmar o descartar esta hipótesis:</p>
+        <div class="warn"><b>Hipótesis:</b> «El atacante ingresó por Escritorio Remoto (RDP) y robó documentos del empleado.» <i>Una parte es falsa.</i></div>
+        <p style="margin-top:14px"><b>El ataque en 5 pasos</b> — esto es lo que demostrarás:</p>
+        <div class="flow" id="flow">
+          <div class="fnode"><div class="fi">📥</div><div class="ft">Descarga</div><div class="fd">doble extensión</div></div>
+          <div class="farrow"><span></span></div>
+          <div class="fnode"><div class="fi">▶️</div><div class="ft">Ejecución</div><div class="fd">el empleado lo abre</div></div>
+          <div class="farrow"><span></span></div>
+          <div class="fnode"><div class="fi">👤</div><div class="ft">Usuario admin</div><div class="fd">soporte_ti</div></div>
+          <div class="farrow"><span></span></div>
+          <div class="fnode"><div class="fi">⚙️</div><div class="ft">Persistencia</div><div class="fd">servicio</div></div>
+          <div class="farrow"><span></span></div>
+          <div class="fnode danger"><div class="fi">📤</div><div class="ft">Robo</div><div class="fd">envío a la red</div></div>
+        </div>
+        <p style="margin-top:16px"><b>Preguntas que tu informe debe responder:</b></p>
+        <ol class="qlist"><li>¿La evidencia está íntegra? Justifique.</li><li>¿Qué se descargó, desde dónde y a qué hora?</li><li>¿Cuándo y cómo se ejecutó?</li><li>¿Qué cuenta se creó y con qué privilegios?</li><li>¿Qué persistencia quedó?</li><li>¿Qué salió del equipo y hacia dónde? Demuéstrelo cruzando disco y red.</li><li>Línea de tiempo y conclusión: ¿qué se confirma y qué se descarta?</li></ol>
+      </div>
+    </section>
+
+    <section>
+      <div class="slabel">Material entregado</div><h2>Evidencias y hashes</h2>
+      <div class="panel">
+        <table><tr><th>ID</th><th>Evidencia</th><th>Archivo</th><th>Tamaño</th></tr><tr><td><b>EV-01</b></td><td>Tráfico de red</td><td class="mono">LAB05_RED_GUILLE_20261217.pcapng</td><td>8.856 bytes</td></tr><tr><td><b>EV-02</b></td><td>Imagen del disco</td><td class="mono">LAB05_DISCO_GUILLE_20261217.vmdk</td><td>~8,5 GB</td></tr></table>
+        <p style="margin-top:14px"><b>Hashes publicados</b> (para verificar integridad):</p>
+        <table><tr><th>Archivo</th><th>MD5</th><th>SHA-256</th></tr><tr><td>EV-01 (.pcapng)</td><td class="mono">a43c4aa51b9cc2048c642f7acdd4e653</td><td class="mono">80393cd82edc8e31254fc9f03e3ffd520ef29e8b261a9e12e01e08b8b4a55478</td></tr><tr><td>EV-02 (.vmdk)</td><td class="mono">3E43B43FA3840701A2DFF2E75DC135AB</td><td class="mono">0294D8504553D3F21EF10339C283223B5A8D89F69194B5C9ED31773381183ECD</td></tr></table>
+        <p style="margin-top:10px;color:var(--mut);font-size:13px">Descarga los artefactos desde <a href="https://drive.google.com/drive/folders/1TtvS6Us_ijjCo0pc7zeB4eEzbITJ8qaq?usp=sharing" target="_blank">Artefactos_Disco (Drive)</a>.</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="slabel">Herramientas</div><h2>Las que vas a usar</h2>
+      <div class="toolgrid"><div class="toolc"><div class="e">🧰</div><h4>FTK Imager</h4><p>Un visor de evidencia. Abre la copia del disco (la imagen) sin modificar el original y te deja navegar carpetas, ver archivos y exportarlos. <b>Analogía:</b> una lupa que te deja leer una fotocopia sellada sin romper el sello.</p></div><div class="toolc"><div class="e">🔎</div><h4>Autopsy</h4><p>Un laboratorio forense completo. Procesa el disco y te organiza hallazgos: historial, archivos recientes, cuentas de usuario, registros y una línea de tiempo. <b>Analogía:</b> un equipo de peritos que clasifica toda la escena por ti.</p></div><div class="toolc"><div class="e">🦈</div><h4>Wireshark</h4><p>Graba y muestra todo lo que entra y sale por la red. Puedes filtrar, seguir una conversación y hasta recuperar archivos que viajaron. <b>Analogía:</b> una cámara de seguridad del tráfico de la red.</p></div></div>
+    </section>
+
+    <section>
+      <div class="slabel">Desarrollo paso a paso</div><h2>Qué hacer, cómo y por qué</h2>
+      <div class="progwrap"><span class="progchip" id="prog">0/12 pasos</span><div class="progbar"><i id="progi"></i></div><span style="color:var(--mut);font-size:12.5px">Marca cada paso como "hecho" a medida que avanzas.</span></div>
+      
+  <div class="step">
+    <div class="sh"><div class="num">1</div><div class="shx"><h3>Verificar la integridad (el hash)</h3><span class="toolbadge">Herramienta: Todas</span></div><button class="done" data-step="1">☐ Marcar como hecho</button></div>
+    <div class="sb"><p><b>Objetivo:</b> demostrar que la evidencia que vas a analizar es idéntica a la original y nadie la cambió.</p>
+  <p>Un <b>hash</b> es la huella digital de un archivo: una cadena única. Si el archivo cambia aunque sea un bit, la huella cambia por completo. El tutor publicó las huellas originales; tú calculas las tuyas y las comparas.</p>
+  <div class="widget" data-w="hash">
+  <div class="wtitle">🔬 Pruébalo: la huella de un archivo</div>
+  <p class="wsub">Escribe cualquier texto y mira su "huella" (hash). Cambia una sola letra y verás que la huella cambia por completo. Así funciona verificar integridad.</p>
+  <input class="winput" value="Factura_Noviembre" oninput="hashDemo(this)">
+  <div class="whash mono" id="hashOut">—</div>
+</div>
+  <p><b>Cómo hacerlo</b> (en tu PC, con PowerShell):</p>
+  <div class="code"><span class="lbl">PowerShell</span>Get-FileHash .\LAB05_RED_GUILLE_20261217.pcapng -Algorithm SHA256  # EV-01
+Get-FileHash .\LAB05_DISCO_GUILLE_20261217.vmdk  -Algorithm SHA256  # EV-02</div>
+  <p>Compara el resultado con la tabla de hashes de "Material entregado". Si coinciden, continúa.</p>
+    <div class="simple"><b>💡 En simple:</b> Comparas la 'huella' (hash) de tu archivo con la publicada; si son iguales, nadie lo tocó.</div>
+    <div class="ans hid"><div class="al">🔒 Respuesta reservada</div><div>Elabórala tú en el informe (pregunta 1).</div></div>
+    </div></div>
+  <div class="step">
+    <div class="sh"><div class="num">2</div><div class="shx"><h3>Montar la imagen en FTK Imager</h3><span class="toolbadge">Herramienta: FTK Imager</span></div><button class="done" data-step="2">☐ Marcar como hecho</button></div>
+    <div class="sb"><p><b>Objetivo:</b> abrir la copia del disco para explorarla sin tocar el original.</p>
+  <p><b>Paso a paso en FTK Imager:</b></p>
+  <ol><li>Abre FTK Imager.</li><li>Menú <b>File → Add Evidence Item…</b></li><li>Elige <b>Image File</b> y pulsa Next.</li><li>Examina y selecciona <code>LAB05_DISCO_GUILLE_20261217.vmdk</code> <b>(EV-02)</b>. Finish.</li><li>En el panel izquierdo aparece el <b>árbol del disco</b>. Navega a <code>Users → cmendez</code>.</li></ol>
+  <div class="mock">
+  <div class="mockbar">🧰 FTK Imager — Evidence Tree</div>
+  <div class="tree">
+  <div class="tl t0">▾ 💽 LAB05_DISCO_GUILLE_20261217.vmdk (EV-02)</div>
+  <div class="tl t1">▾ 📁 [NTFS] Partición principal</div>
+  <div class="tl t2">▾ 📁 Users</div>
+  <div class="tl t3">▾ 📁 cmendez</div>
+  <div class="tl t4 hlt">📁 Downloads → <i>Factura_Noviembre.pdf.bat</i></div>
+  <div class="tl t4">📁 Documents → <i>Clientes_2027.txt, Propuesta_Comercial.txt, Nomina_Diciembre.txt</i></div>
+  <div class="tl t2">📁 Windows → Prefetch, System32\winevt\Logs (eventos)</div>
+  </div>
+  <div class="mockcap">Así se ve el disco montado en FTK Imager: navegas el árbol y llegas a las carpetas del usuario, sin alterar el original.</div>
+</div>
+  <div class="tip">Para <b>exportar</b> un archivo y analizarlo fuera: clic derecho → <i>Export Files</i>. Para ver de dónde se descargó algo, busca su flujo <code>Zone.Identifier</code>.</div>
+    <div class="simple"><b>💡 En simple:</b> Abres la copia del disco en FTK Imager y navegas sus carpetas, sin dañar el original.</div>
+    
+    </div></div>
+  <div class="step">
+    <div class="sh"><div class="num">3</div><div class="shx"><h3>Abrir la imagen en Autopsy</h3><span class="toolbadge">Herramienta: Autopsy</span></div><button class="done" data-step="3">☐ Marcar como hecho</button></div>
+    <div class="sb"><p><b>Objetivo:</b> un análisis más profundo y una línea de tiempo automática.</p>
+  <ol><li>Abre Autopsy → <b>New Case</b>. Ponle nombre <b>RETO5</b> y tus datos como examinador.</li><li><b>Add Data Source → Disk Image or VM File</b> → selecciona el <code>.vmdk</code> <b>(EV-02)</b>.</li><li>Deja activados los módulos (ingest) y espera a que termine.</li><li>Busca en el panel izquierdo: <b>Data Artifacts</b> (historial, descargas), <b>OS Accounts</b> (usuarios), y <b>Timeline</b> (arriba).</li></ol>
+  <div class="tip">En Autopsy, el botón <b>Timeline</b> arma automáticamente una línea de tiempo con las fechas de los archivos y eventos: te será muy útil en el paso 11.</div>
+    <div class="simple"><b>💡 En simple:</b> Haces lo mismo en Autopsy, que además te arma una línea de tiempo automática.</div>
+    
+    </div></div>
+  <div class="step">
+    <div class="sh"><div class="num">4</div><div class="shx"><h3>La descarga sospechosa (dentro de la imagen)</h3><span class="toolbadge">Herramienta: FTK Imager / Autopsy</span></div><button class="done" data-step="4">☐ Marcar como hecho</button></div>
+    <div class="sb"><div class="warn"><b>Importante:</b> tú <b>no</b> descargas ni ejecutas nada. El incidente <b>ya ocurrió</b>: el empleado <code>cmendez</code> descargó y abrió el archivo. Tú solo lo <b>encuentras</b> dentro de la copia del disco (EV-02) y lo analizas como evidencia. Nunca lo abras ni lo ejecutes.</div>
+  <p><b>Objetivo:</b> identificar qué entró al equipo, desde dónde y cuándo.</p>
+  <p>Aquí viene la pregunta clave: <b>nadie te dice dónde está el archivo malicioso.</b> Un investigador no lo sabe de antemano; lo <b>descubre</b> siguiendo pistas. Estas son las técnicas, de la más fácil a la más manual. Con cualquiera llegas al mismo archivo.</p>
+  <div class="howto">
+    <h5>🔍 Cómo lo descubre el estudiante (sin que nadie le diga dónde)</h5>
+    <p style="margin:0 0 6px;font-size:13.5px">No sabes el nombre ni la carpeta. Partes de lo único que conoces —<b>la hora del incidente</b> y que <b>hubo actividad de red</b>— y dejas que una pista te lleve a la siguiente:</p>
+    <ol>
+      <li><span class="mini">A · la red te da la fecha y el nombre</span><b>Ubícate con la captura.</b> ¿Cómo sabes cuándo pasó? Abre <code>EV-01</code> en Wireshark y filtra <code>http</code>: verás un <b>GET</b> que descarga <code>Factura_Noviembre.pdf.bat</code> y, al lado, su <b>fecha y hora</b> (y la IP del atacante). Ya tienes el nombre y el momento del incidente — directamente de la evidencia.</li>
+      <li><span class="mini">B · por la fecha, en el disco</span><b>La línea de tiempo te muestra qué apareció.</b> Con esa hora, en Autopsy pulsa <b>Timeline</b> (barra superior) y acerca el zoom a esa ventana. Verás archivos creados justo entonces: entre ellos, el recién llegado a la carpeta del usuario. <b>El archivo te encuentra a ti</b>, por su fecha. (Alternativa sencilla: Views → Recent Files, o abre la carpeta del usuario y ordena por fecha.)</li>
+      <li><span class="mini">C · confirmas</span><b>Vas al lugar lógico y confirmas.</b> Lo que se descarga cae en la carpeta del usuario: <b>Users → cmendez → Downloads</b>. Ahí está <code>Factura_Noviembre.pdf.bat</code>. Ya no es adivinar: llegaste siguiendo la fecha y el nombre.</li>
+    </ol>
+  </div>
+  <div class="warn"><b>Lección importante — por qué el truco es tan efectivo:</b> quizás pienses en usar <b>Extension Mismatch Detected</b> de Autopsy, pero <b>ahí NO aparece</b> este archivo. Autopsy compara el contenido con la <b>última</b> extensión, que es <code>.bat</code>; y un <code>.bat</code> por dentro es texto (un script), así que <b>coincide</b> y no lo marca. El engaño de la doble extensión es <b>visual</b>: engaña al ojo humano que ve "<code>.pdf</code>", no al análisis de firma. Por eso aquí la mejor pista es la carpeta del usuario y la fecha, no el detector de extensiones.</div>
+  <p>El archivo parece <b>Factura_Noviembre.pdf</b>, pero su tipo real es <b>Archivo por lotes</b> (<code>.bat</code>): un programa disfrazado de documento.</p>
+  <div class="widget" data-w="dext">
+  <div class="wtitle">🎭 El disfraz de la doble extensión</div>
+  <p class="wsub">Así ve el empleado el archivo… y así es en realidad. Pulsa el botón.</p>
+  <div class="filecard"><div class="ficon" id="dicon">📄</div><div><div class="fname" id="dname">Factura_Noviembre.pdf</div><div class="ftype" id="dtype">Documento PDF</div></div></div>
+  <button class="wbtn" onclick="revealExt(this)">Ver la extensión real</button>
+</div>
+  <p>Para saber <b>de dónde llegó</b>: ese archivo guarda una marca oculta llamada <b>Zone.Identifier</b> (Marca de la Web) con la dirección desde la que se descargó. En FTK Imager se ve como un flujo asociado al archivo.</p>
+  <div class="tip"><b>Pista extra:</b> revisa la <b>Papelera de reciclaje (Recycle Bin)</b> de la imagen: puede haber una copia borrada del archivo — evidencia adicional de manipulación.</div>
+  <p>Además, Windows marca lo que viene de Internet con un dato oculto llamado <b>Zone.Identifier</b> (Marca de la Web). Al revisarlo (en FTK Imager se ve como un flujo alterno del archivo) verás la <b>dirección desde donde se descargó</b> y confirmarás que llegó por la red.</p>
+  <div class="tip"><b>Analogía:</b> es como un paquete que ya llegó a la casa y quedó sobre la mesa. Tú, como investigador, lo examinas y lees su etiqueta de "enviado desde…"; no vuelves a pedir el paquete.</div>
+    <div class="simple"><b>💡 En simple:</b> Un archivo que parece PDF es en realidad un programa (.bat) que se bajó de internet.</div>
+    <div class="ans hid"><div class="al">🔒 Respuesta reservada</div><div>Elabórala tú en el informe (pregunta 4).</div></div>
+    </div></div>
+  <div class="step">
+    <div class="sh"><div class="num">5</div><div class="shx"><h3>¿Cuándo y cómo se ejecutó?</h3><span class="toolbadge">Herramienta: FTK Imager / Autopsy</span></div><button class="done" data-step="5">☐ Marcar como hecho</button></div>
+    <div class="sb"><p><b>Objetivo:</b> probar que el archivo se ejecutó y a qué hora.</p>
+  <p><b>Prefetch</b> es una carpeta de Windows (<code>C:\Windows\Prefetch</code>, archivos <code>.pf</code>) que anota qué programas se han ejecutado, para abrirlos más rápido. Busca rastros de <code>cmd.exe</code>, <code>powershell.exe</code>, <code>net.exe</code> y <code>sc.exe</code>: son los que usó el ataque. Su fecha te da la hora de ejecución.</p>
+  <div class="tip"><b>Analogía:</b> Prefetch es el historial de "abiertos recientemente". Aunque borres el programa, queda la nota de que se ejecutó y cuándo.</div>
+    <div class="simple"><b>💡 En simple:</b> Prefetch te confirma que el programa SÍ se ejecutó y a qué hora.</div>
+    <div class="ans hid"><div class="al">🔒 Respuesta reservada</div><div>Elabórala tú en el informe (pregunta 5).</div></div>
+    </div></div>
+  <div class="step">
+    <div class="sh"><div class="num">6</div><div class="shx"><h3>El usuario que apareció de la nada</h3><span class="toolbadge">Herramienta: Autopsy / Visor de eventos</span></div><button class="done" data-step="6">☐ Marcar como hecho</button></div>
+    <div class="sb"><p><b>Objetivo:</b> ver qué cuenta se creó y con qué permisos.</p>
+  <p>Los <b>registros de eventos</b> de Windows guardan lo que pasa en el sistema. Abre el registro de <b>Seguridad</b> (<code>Security.evtx</code>) y busca por número de evento:</p>
+  <div class="mock">
+  <div class="mockbar">📋 Visor de eventos — Registros de Windows</div>
+  <table class="mocktab"><tr class="mh"><td>Registro</td><td>Id.</td><td>Significado</td><td>Dato</td></tr>
+  <tr class="hl"><td>Seguridad</td><td><b>4720</b></td><td>Se creó una cuenta de usuario</td><td>soporte_ti</td></tr>
+  <tr class="hl"><td>Seguridad</td><td><b>4732</b></td><td>Se agregó a un grupo con seguridad</td><td>Administradores</td></tr>
+  <tr class="hl2"><td>Sistema</td><td><b>7045</b></td><td>Se instaló un servicio</td><td>ActualizadorWin (cmd.exe)</td></tr></table>
+  <div class="mockcap">Los tres eventos clave que dejó el ataque. En Autopsy y en el Visor de eventos los encontrarás en Security.evtx y System.evtx.</div>
+</div>
+  <div class="tip"><b>Analogía:</b> crear un usuario administrador oculto es como que el intruso <b>se haga una copia de la llave maestra</b> de la casa para volver cuando quiera.</div>
+    <div class="simple"><b>💡 En simple:</b> Alguien creó un usuario nuevo y lo hizo administrador: se ve en los eventos 4720 y 4732.</div>
+    <div class="ans hid"><div class="al">🔒 Respuesta reservada</div><div>Elabórala tú en el informe (pregunta 6).</div></div>
+    </div></div>
+  <div class="step">
+    <div class="sh"><div class="num">7</div><div class="shx"><h3>La persistencia: un servicio disfrazado</h3><span class="toolbadge">Herramienta: Autopsy / Visor de eventos</span></div><button class="done" data-step="7">☐ Marcar como hecho</button></div>
+    <div class="sb"><p><b>Objetivo:</b> encontrar el mecanismo que dejó el atacante para mantenerse.</p>
+  <p>En el registro de <b>Sistema</b> (<code>System.evtx</code>), el evento <b>7045</b> indica que se instaló un servicio: <b>ActualizadorWin</b> ("Actualizador de Windows"), con ruta <code>cmd.exe</code> e inicio Automático.</p>
+  <div class="warn">Un servicio legítimo de Windows no ejecuta <code>cmd.exe</code>. Este sí: es <b>persistencia</b>.</div>
+  <div class="tip"><b>Analogía:</b> la persistencia es como <b>dejar una ventana abierta</b>: aunque cierres la puerta principal, el intruso tiene otra forma de entrar.</div>
+    <div class="simple"><b>💡 En simple:</b> Dejaron un 'servicio' falso para poder volver a entrar: evento 7045.</div>
+    <div class="ans hid"><div class="al">🔒 Respuesta reservada</div><div>Elabórala tú en el informe (pregunta 7).</div></div>
+    </div></div>
+  <div class="step">
+    <div class="sh"><div class="num">8</div><div class="shx"><h3>Analizar el tráfico con Wireshark</h3><span class="toolbadge">Herramienta: Wireshark</span></div><button class="done" data-step="8">☐ Marcar como hecho</button></div>
+    <div class="sb"><p><b>Objetivo:</b> ver qué entró y qué salió por la red.</p>
+  <div class="widget" data-w="net">
+  <div class="wtitle">📡 El tráfico entre el equipo y el atacante</div>
+  <p class="wsub">Dos momentos viajan por la red. Pulsa cada botón para verlos.</p>
+  <svg viewBox="0 0 600 170" class="netsvg">
+    <defs><linearGradient id="pk" x1="0" x2="1"><stop offset="0" stop-color="#4f8cff"/><stop offset="1" stop-color="#8b5cff"/></linearGradient></defs>
+    <rect x="20" y="55" width="150" height="62" rx="12" class="nbox"/><text x="95" y="80" class="nlbl">🖥️ Equipo</text><text x="95" y="100" class="nsub">192.168.56.101</text>
+    <rect x="430" y="55" width="150" height="62" rx="12" class="nbox"/><text x="505" y="80" class="nlbl">🖧 Atacante</text><text x="505" y="100" class="nsub">192.168.56.1</text>
+    <line x1="170" y1="86" x2="430" y2="86" class="nline"/>
+    <g id="pkt" class="pkt" transform="translate(300,86)"><rect x="-26" y="-12" width="52" height="24" rx="6" fill="url(#pk)"/><text x="0" y="5" class="ptxt" id="ptxt">GET</text></g>
+  </svg>
+  <div class="wrow"><button class="wbtn" onclick="netPlay('get')">▶ Descarga (GET)</button><button class="wbtn" onclick="netPlay('post')">▶ Robo (POST)</button></div>
+  <div class="wnote" id="netNote">El <b>GET</b> baja el archivo; el <b>POST</b> sube el ZIP robado.</div>
+</div>
+  <p><b>Paso a paso en Wireshark:</b></p>
+  <ol><li>Abre <code>LAB05_RED_GUILLE_20261217.pcapng</code> <b>(EV-01)</b>.</li><li>En la barra de filtro escribe <code>http</code> y Enter.</li><li>Busca la fila <b>GET</b> (la descarga) y la fila <b>POST /subir</b> (el envío).</li><li>Clic derecho en una fila → <b>Follow → HTTP Stream</b> para leer la conversación completa.</li></ol>
+  <div class="mock">
+  <div class="mockbar">🦈 Wireshark — LAB05_RED_GUILLE_20261217.pcapng (EV-01)</div>
+  <div class="mockfilter"><span class="fprompt">Filtro:</span> <span class="ftext">http</span></div>
+  <table class="mocktab"><tr class="mh"><td>No.</td><td>Hora</td><td>Origen</td><td>Destino</td><td>Prot.</td><td>Info</td></tr>
+  <tr class="hl"><td>14</td><td>09:27:42</td><td>192.168.56.101</td><td>192.168.56.1</td><td>HTTP</td><td><b>GET</b> /Factura_Noviembre.pdf.bat</td></tr>
+  <tr><td>17</td><td>09:27:42</td><td>192.168.56.1</td><td>192.168.56.101</td><td>HTTP</td><td>200 OK (archivo entregado)</td></tr>
+  <tr class="hl2"><td>28</td><td>09:29:24</td><td>192.168.56.101</td><td>192.168.56.1</td><td>HTTP</td><td><b>POST</b> /subir (application/zip)</td></tr>
+  <tr><td>30</td><td>09:29:24</td><td>192.168.56.1</td><td>192.168.56.101</td><td>HTTP</td><td>200 OK</td></tr></table>
+  <div class="mockcap">Reconstrucción de lo que verás en Wireshark con el filtro <code>http</code>: la fila azul es la descarga; la morada es el envío del ZIP.</div>
+</div>
+  <div class="tip"><b>Analogía:</b> HTTP sin cifrar es una <b>postal</b> (cualquiera la lee). HTTPS sería un <b>sobre cerrado</b>. Aquí todo viajó en postal, por eso podemos leerlo.</div>
+    <div class="simple"><b>💡 En simple:</b> En Wireshark ves la descarga (GET) y el envío de datos al atacante (POST).</div>
+    <div class="ans hid"><div class="al">🔒 Respuesta reservada</div><div>Elabórala tú en el informe (pregunta 8).</div></div>
+    </div></div>
+  <div class="step">
+    <div class="sh"><div class="num">9</div><div class="shx"><h3>Recuperar lo robado y cruzarlo con el disco</h3><span class="toolbadge">Herramienta: Wireshark</span></div><button class="done" data-step="9">☐ Marcar como hecho</button></div>
+    <div class="sb"><p><b>Objetivo:</b> demostrar, sin duda, qué información salió.</p>
+  <p>En Wireshark: <b>File → Export Objects → HTTP</b>. Verás el objeto del POST: guárdalo (es el ZIP). Ábrelo: contiene los documentos del empleado. Ahora calcula el hash de cada documento del ZIP y compáralo con el mismo documento dentro del disco.</p>
+  <div class="tip"><b>Analogía:</b> comparar los hashes del ZIP y del disco es como <b>comparar las huellas</b> de la escena y del sospechoso: si coinciden, es la misma pieza.</div>
+    <div class="simple"><b>💡 En simple:</b> Sacas el ZIP que viajó por la red y, por su huella, compruebas que son los documentos del equipo.</div>
+    <div class="ans hid"><div class="al">🔒 Respuesta reservada</div><div>Elabórala tú en el informe (pregunta 9).</div></div>
+    </div></div>
+  <div class="step">
+    <div class="sh"><div class="num">10</div><div class="shx"><h3>Descartar el Escritorio Remoto (RDP)</h3><span class="toolbadge">Herramienta: Wireshark / Visor de eventos</span></div><button class="done" data-step="10">☐ Marcar como hecho</button></div>
+    <div class="sb"><p><b>Objetivo:</b> comprobar si la hipótesis del RDP es cierta.</p>
+  <p>El Escritorio Remoto usa el <b>puerto 3389</b> y deja inicios de sesión de <b>tipo 10</b> (remotos). Comprueba:</p>
+  <ol><li>En Wireshark, filtra <code>tcp.port==3389</code>: no aparece nada.</li><li>En el registro de Seguridad, no hay inicios de sesión tipo 10.</li></ol>
+  <div class="tip">Un buen forense también demuestra lo que <b>no</b> pasó. Descartar con pruebas vale tanto como confirmar.</div>
+    <div class="simple"><b>💡 En simple:</b> No hubo Escritorio Remoto: no hay tráfico al 3389 ni inicios de sesión remotos.</div>
+    <div class="ans hid"><div class="al">🔒 Respuesta reservada</div><div>Elabórala tú en el informe (pregunta 10).</div></div>
+    </div></div>
+  <div class="step">
+    <div class="sh"><div class="num">11</div><div class="shx"><h3>Armar la línea de tiempo</h3><span class="toolbadge">Herramienta: Autopsy</span></div><button class="done" data-step="11">☐ Marcar como hecho</button></div>
+    <div class="sb"><p><b>Objetivo:</b> unir todo en orden y demostrar que fue una sola cadena de acciones.</p>
+  <p>Ordena cronológicamente cada hallazgo indicando su fuente (disco o red). Cuando las horas del disco y de la red encajan, pruebas que todo lo hizo el mismo archivo en segundos.</p>
+  <div id="tl"></div>
+    <div class="simple"><b>💡 En simple:</b> Pones todo en orden de tiempo para contar la historia completa del ataque.</div>
+    <div class="ans hid"><div class="al">🔒 Respuesta reservada</div><div>Elabórala tú en el informe (pregunta 11).</div></div>
+    </div></div>
+  <div class="step">
+    <div class="sh"><div class="num">12</div><div class="shx"><h3>Escribir el informe (APA)</h3><span class="toolbadge">Herramienta: —</span></div><button class="done" data-step="12">☐ Marcar como hecho</button></div>
+    <div class="sb"><p><b>Objetivo:</b> presentar tus hallazgos de forma clara y verificable.</p>
+  <p>Usa la plantilla del curso (formato APA). Para cada pregunta: el hallazgo, la <b>captura</b> que lo prueba y tu <b>explicación</b> con palabras propias. Cierra con la línea de tiempo y una conclusión que diga qué se confirma y qué se descarta.</p>
+  <div class="tip">Regla de oro: <b>cada afirmación va con la captura que la demuestra</b>. No basta con decir que algo pasó; hay que mostrar dónde se ve.</div>
+    <div class="simple"><b>💡 En simple:</b> Escribes el informe: cada afirmación acompañada de su captura.</div>
+    
+    </div></div>
+    </section>
+  </div>
+
+  <div id="doc" class="hid">
+    <div class="hero">
+      <span class="kick">Parte 2 · Valor agregado</span>
+      <h1>Cómo se construyó el escenario y se adquirió la evidencia</h1>
+      <div class="meta">Material de referencia para el docente</div>
+    </div>
+    <section>
+      <div class="slabel">Lo que necesitas (docente)</div><h2>Herramientas y archivos del montaje</h2>
+      <div class="panel">
+        <h4 style="margin:0 0 8px">🧰 Programas</h4>
+        <table><tr><th>Programa</th><th>¿Para qué?</th><th>Descarga</th></tr>
+          <tr><td>VirtualBox</td><td>Crear la máquina virtual del incidente</td><td><a href="https://www.virtualbox.org/wiki/Downloads" target="_blank">virtualbox.org</a></td></tr>
+          <tr><td>Windows 10 (ISO)</td><td>Sistema de la VM</td><td>Microsoft (Media Creation Tool)</td></tr>
+          <tr><td>Python 3</td><td>Ejecutar el servidor de prueba</td><td><a href="https://www.python.org/downloads/" target="_blank">python.org</a></td></tr>
+          <tr><td>Wireshark</td><td>Grabar el tráfico</td><td><a href="https://www.wireshark.org/download.html" target="_blank">wireshark.org</a></td></tr>
+          <tr><td>FTK Imager / Autopsy</td><td>Verificar y abrir la imagen</td><td>exterro.com / autopsy.com</td></tr>
+        </table>
+        <h4 style="margin:16px 0 8px">📂 Archivos del montaje (en el PC del docente)</h4>
+        <table><tr><th>Archivo</th><th>Qué es</th></tr>
+          <tr><td class="mono">servidor_laboratorio.py</td><td>Servidor de prueba (entrega el .bat, recibe el ZIP)</td></tr>
+          <tr><td class="mono">iniciar_servidor.bat</td><td>Lanzador del servidor</td></tr>
+          <tr><td class="mono">Factura_Noviembre.pdf.bat</td><td>El artefacto (lo genera y entrega el servidor)</td></tr>
+          <tr><td class="mono">LAB05_RED / LAB05_DISCO + .hashes.txt</td><td>Evidencias resultantes (se suben a Drive para el estudiante)</td></tr>
+        </table>
+        <div class="tip">El estudiante <b>no</b> recibe estos archivos de montaje: solo la guía, la plantilla y las dos evidencias (vía Drive).</div>
+      </div>
+    </section>
+    <section>
+      <div class="slabel">Montaje y adquisición</div><h2>Del incidente a la evidencia sellada</h2>
+      <div class="dsc"><h3>1. El escenario y la red aislada</h3><div><p>El caso se montó en una máquina virtual con <b>Windows 10 Enterprise LTSC</b> (usuario <code>cmendez</code>). La red de la VM se puso en modo <b>solo-anfitrión</b>: queda aislada, hablando solo con el equipo del docente, sin Internet. Antes del incidente se crearon tres documentos ficticios en la carpeta Documentos (los que el atacante robará).</p>
+  <div class="tip">La red solo-anfitrión es clave: permite grabar el tráfico limpio en Wireshark y evita el ruido de Internet (como actualizaciones de Windows).</div></div></div><div class="dsc"><h3>2. El servidor de prueba (explicado)</h3><div><div class="widget" data-w="server">
+  <div class="wtitle">🏗️ Cómo funciona el servidor de prueba (para el docente)</div>
+  <svg viewBox="0 0 620 210" class="archsvg">
+    <rect x="20" y="70" width="170" height="80" rx="12" class="abox"/><text x="105" y="100" class="albl">🖥️ Máquina virtual</text><text x="105" y="122" class="asub">Windows 10 · cmendez</text><text x="105" y="140" class="asub">192.168.56.101</text>
+    <rect x="235" y="40" width="150" height="140" rx="12" class="anet"/><text x="310" y="66" class="albl">Red solo-anfitrión</text><text x="310" y="150" class="asub">aislada, sin Internet</text>
+    <circle cx="310" cy="110" r="7" class="adot"/>
+    <rect x="430" y="70" width="170" height="80" rx="12" class="abox2"/><text x="515" y="96" class="albl">🖧 Servidor Python</text><text x="515" y="116" class="asub">entrega el .bat (GET)</text><text x="515" y="134" class="asub">recibe el ZIP (POST)</text>
+    <line x1="190" y1="110" x2="235" y2="110" class="aline"/><line x1="385" y1="110" x2="430" y2="110" class="aline"/>
+  </svg>
+  <div class="wnote">Es un programa pequeño (unas 100 líneas en Python) que hace de "recepción": por un lado <b>entrega</b> el archivo cuando el navegador lo pide, y por el otro <b>recibe</b> el paquete (ZIP) que el equipo envía. Corre en el PC del docente, en una red aislada con la VM, para que el tráfico se grabe limpio y nada salga a Internet.</div>
+</div>
+  <p>En resumen, el "atacante" no es un hacker real: es este pequeño servidor de prácticas. Hace solo dos cosas: <b>entrega</b> la factura falsa cuando el navegador de la VM la pide (eso genera el <b>GET</b>), y <b>recibe y guarda</b> el ZIP que el equipo le envía (eso genera el <b>POST</b>). Se programó en Python, se ejecuta en el PC del docente y detecta solo su dirección en la red solo-anfitrión.</p></div></div><div class="dsc"><h3>3. El artefacto: la factura falsa (.bat)</h3><figure><img class="shot" src="capturas/01_descarga_doble_extension.jpg" alt=""><figcaption>Captura real del montaje</figcaption></figure><div><p>Es un archivo por lotes con doble extensión (<code>Factura_Noviembre.pdf.bat</code>). Al abrirse pide permiso de administrador y ejecuta comandos estándar de Windows: crea <code>soporte_ti</code> y lo hace administrador, instala el servicio <code>ActualizadorWin</code>, comprime la carpeta Documentos y la envía al servidor. No tiene código dañino real (no cifra, no se propaga, no sale de la red).</p></div></div><div class="dsc"><h3>4. Grabar el tráfico (Wireshark)</h3><figure><img class="shot" src="capturas/06_wireshark_get_y_post.jpg" alt=""><figcaption>Captura real del montaje</figcaption></figure><div><p>Antes de ejecutar el incidente se inicia la captura en Wireshark, en la tarjeta <b>VirtualBox Host-Only</b> (la que tiene la dirección 192.168.56.1). Así queda grabado todo el intercambio. La captura final tiene 0 paquetes perdidos y contiene el GET (09:27:42) y el POST application/zip (09:29:24).</p></div></div><div class="dsc"><h3>5. SmartScreen: la Marca de la Web</h3><figure><img class="shot" src="capturas/03_aviso_smartscreen.jpg" alt=""><figcaption>Captura real del montaje</figcaption></figure><div><p>Al ejecutar, Windows muestra SmartScreen porque el archivo viene de la red y el editor es desconocido. Este aviso evidencia el <b>Zone.Identifier</b> (Marca de la Web) que el estudiante debe encontrar en el disco.</p></div></div><div class="dsc"><h3>6. El permiso de administrador (UAC)</h3><figure><img class="shot" src="capturas/04_permiso_uac.jpg" alt=""><figcaption>Captura real del montaje</figcaption></figure><div><p>El empleado acepta el aviso UAC (como una víctima real engañada). Con ello el .bat obtiene los permisos para crear el usuario y el servicio.</p></div></div><div class="dsc"><h3>7. Las acciones del ataque</h3><figure><img class="shot" src="capturas/05_consola_usuario_servicio_ok.jpg" alt=""><figcaption>Captura real del montaje</figcaption></figure><div><p>La consola muestra las tres acciones con éxito: usuario creado, agregado a Administradores y servicio creado ("CreateService CORRECTO"). Generan los eventos 4720/4732/7045; el envío genera el POST.</p></div></div><div class="dsc"><h3>8. Verificación en la VM</h3><figure><img class="shot" src="capturas/07_usuario_soporte_ti.jpg" alt=""><figcaption>Captura real del montaje</figcaption></figure><div><p>Se confirma en la VM que la cuenta <code>soporte_ti</code> existe en Usuarios locales y que el servicio <code>ActualizadorWin</code> quedó instalado (ver siguiente imagen).</p></div></div><div class="dsc"><h3>9. El servicio instalado</h3><figure><img class="shot" src="capturas/08_servicio_actualizadorwin.jpg" alt=""><figcaption>Captura real del montaje</figcaption></figure><div><p>Propiedades del servicio <b>ActualizadorWin</b>: ruta <code>cmd.exe /c exit</code>, inicio Automático. Un servicio con esa ruta es claramente sospechoso.</p></div></div><div class="dsc"><h3>10. Apagar, clonar y sellar</h3><div><p>Se apaga la VM de forma normal (disco consistente) y se clona el disco a VMDK: <code>VBoxManage clonemedium disk Reto5.vdi LAB05_DISCO_GUILLE_20261217.vmdk --format VMDK</code> (abre en Autopsy y FTK Imager). Se calculan MD5/SHA-256 de ambas evidencias, se registran en la cadena de custodia y se suben a Drive (carpeta <b>Artefactos_Disco</b>). Al estudiante solo se le entregan la guía, la plantilla y los enlaces.</p></div></div>
+    </section>
+  </div>
+
+  <section id="glosario">
+    <div class="slabel">Glosario interactivo</div><h2>Términos clave</h2>
+    <p style="color:var(--mut);font-size:13px;margin-top:4px">Toca cada tarjeta para ver su definición.</p>
+    <div class="gloss"><div class="gc"><div class="inner"><div class="face front"><b>Hash</b><small>Toca para ver ↻</small></div><div class="face back">Huella digital de un archivo (MD5/SHA-256). Si el archivo cambia, el hash cambia por completo. Sirve para probar integridad.</div></div></div><div class="gc"><div class="inner"><div class="face front"><b>Imagen forense</b><small>Toca para ver ↻</small></div><div class="face back">Copia exacta de un disco que se analiza sin alterar el original.</div></div></div><div class="gc"><div class="inner"><div class="face front"><b>Cadena de custodia</b><small>Toca para ver ↻</small></div><div class="face back">Registro de qué es cada evidencia, su hash, cuándo y quién la adquirió.</div></div></div><div class="gc"><div class="inner"><div class="face front"><b>Doble extensión</b><small>Toca para ver ↻</small></div><div class="face back">Nombre engañoso como .pdf.bat: parece documento, pero es un programa.</div></div></div><div class="gc"><div class="inner"><div class="face front"><b>Mark-of-the-Web</b><small>Toca para ver ↻</small></div><div class="face back">Marca (Zone.Identifier) que Windows pone a lo descargado de Internet, indicando su origen.</div></div></div><div class="gc"><div class="inner"><div class="face front"><b>Prefetch</b><small>Toca para ver ↻</small></div><div class="face back">Registro de Windows de los programas ejecutados; prueba ejecución y fecha.</div></div></div><div class="gc"><div class="inner"><div class="face front"><b>Evento 4720</b><small>Toca para ver ↻</small></div><div class="face back">Seguridad: se creó una cuenta de usuario.</div></div></div><div class="gc"><div class="inner"><div class="face front"><b>Evento 4732</b><small>Toca para ver ↻</small></div><div class="face back">Seguridad: se agregó un miembro a un grupo (p. ej. Administradores).</div></div></div><div class="gc"><div class="inner"><div class="face front"><b>Evento 7045</b><small>Toca para ver ↻</small></div><div class="face back">Sistema: se instaló un servicio.</div></div></div><div class="gc"><div class="inner"><div class="face front"><b>Persistencia</b><small>Toca para ver ↻</small></div><div class="face back">Mecanismo para mantenerse en el equipo tras reiniciar (p. ej. un servicio).</div></div></div><div class="gc"><div class="inner"><div class="face front"><b>Exfiltración</b><small>Toca para ver ↻</small></div><div class="face back">Envío no autorizado de información fuera del equipo.</div></div></div><div class="gc"><div class="inner"><div class="face front"><b>RDP</b><small>Toca para ver ↻</small></div><div class="face back">Escritorio Remoto; usa el puerto 3389 y deja inicios de sesión tipo 10.</div></div></div><div class="gc"><div class="inner"><div class="face front"><b>GET / POST</b><small>Toca para ver ↻</small></div><div class="face back">HTTP: GET pide/descarga; POST envía datos al servidor.</div></div></div><div class="gc"><div class="inner"><div class="face front"><b>Host-Only</b><small>Toca para ver ↻</small></div><div class="face back">Red de VirtualBox aislada entre la VM y el equipo anfitrión.</div></div></div><div class="gc"><div class="inner"><div class="face front"><b>pcapng</b><small>Toca para ver ↻</small></div><div class="face back">Formato de archivo donde Wireshark guarda el tráfico capturado.</div></div></div><div class="gc"><div class="inner"><div class="face front"><b>evtx</b><small>Toca para ver ↻</small></div><div class="face back">Formato de los registros de eventos de Windows (Security.evtx, System.evtx).</div></div></div></div>
+  </section>
+  <section id="descargas"><div class="slabel">Descargas</div><h2>Material del laboratorio</h2>
+    <div class="dl"><a href="https://drive.google.com/drive/folders/1TtvS6Us_ijjCo0pc7zeB4eEzbITJ8qaq?usp=sharing" target="_blank">📁 Evidencias (Drive)</a><a href="GUIA_ESTUDIANTE_RETO5.docx">📄 Guía (.docx)</a><a href="PLANTILLA_INFORME_RETO5.docx">📝 Plantilla de informe (.docx)</a></div>
+  </section>
+  <section id="refs"><div class="slabel">Referencias</div><h2>Normas y documentación</h2>
+    <div class="panel"><ul><li>RFC 3227 — Guidelines for Evidence Collection and Archiving</li><li>ISO/IEC 27037 — Preservación de evidencia digital</li><li>NIST SP 800-86 — Integrating Forensic Techniques into Incident Response</li><li>Documentación de Autopsy — autopsy.com</li><li>Documentación de FTK Imager — exterro.com</li><li>Documentación de Wireshark — wireshark.org</li></ul></div>
+  </section>
+  <div class="foot">Reto 5 · Digital Forensics (203028123) · UNAD · Ing. Guillermo Otálora Luna. Escenario ficticio en máquina virtual aislada. Versión para el estudiante · respuestas ocultas.</div>
+</div>
+
+<style>
+.flow{display:flex;align-items:stretch;gap:6px;margin:12px 0;flex-wrap:wrap}
+.fnode{flex:1;min-width:110px;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px 8px;text-align:center;animation:pop .5s both}
+.fnode:nth-child(3){animation-delay:.1s}.fnode:nth-child(5){animation-delay:.2s}.fnode:nth-child(7){animation-delay:.3s}.fnode:nth-child(9){animation-delay:.4s}
+.fnode .fi{font-size:24px;animation:bob 2.6s ease-in-out infinite}.fnode .ft{font-weight:800;font-size:12.5px;margin-top:3px}.fnode .fd{color:var(--mut);font-size:10.5px}
+.fnode.danger{border-color:color-mix(in srgb,var(--bad) 55%,transparent);background:color-mix(in srgb,var(--bad) 11%,var(--panel2))}
+.farrow{display:flex;align-items:center;min-width:22px}.farrow span{position:relative;height:3px;width:100%;background:var(--line);border-radius:2px;overflow:hidden}
+.farrow span:after{content:"";position:absolute;inset:0;width:40%;background:linear-gradient(90deg,transparent,var(--acc),transparent);animation:slide 1.6s linear infinite}
+@keyframes slide{from{transform:translateX(-120%)}to{transform:translateX(320%)}}@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}@keyframes pop{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:scale(1)}}
+@media(max-width:780px){.flow{flex-direction:column}.farrow{min-height:16px;justify-content:center}.farrow span{width:3px;height:16px}}
+</style>
+<script>
+var WITHANS=false;
+document.querySelectorAll(".htab").forEach(t=>t.onclick=()=>{document.querySelectorAll(".htab").forEach(x=>x.classList.toggle("on",x===t));var p=t.dataset.p;document.getElementById("est").classList.toggle("hid",p!=="est");document.getElementById("doc").classList.toggle("hid",p!=="doc");window.scrollTo({top:0,behavior:"smooth"});});
+function updateProg(){var all=document.querySelectorAll(".done"),ok=document.querySelectorAll(".done.ok").length;var p=document.getElementById("prog"),pi=document.getElementById("progi");if(p)p.textContent=ok+"/"+all.length+" pasos";if(pi)pi.style.width=(all.length?ok/all.length*100:0)+"%";}
+document.querySelectorAll(".done").forEach(function(b){var key="reto5_"+(WITHANS?"c":"e")+"_done_"+b.dataset.step;try{if(localStorage.getItem(key)==="1"){b.classList.add("ok");b.textContent="✔ Hecho";}}catch(e){}b.onclick=function(){var on=b.classList.toggle("ok");b.textContent=on?"✔ Hecho":"☐ Marcar como hecho";try{localStorage.setItem(key,on?"1":"0");}catch(e){}updateProg();};});
+updateProg();
+document.getElementById("theme").onclick=function(){var d=document.body.classList.toggle("dark");this.textContent=d?"☀️ Claro":"🌙 Oscuro";};
+document.querySelectorAll(".gc").forEach(c=>{c.tabIndex=0;c.onclick=()=>c.classList.toggle("flip");c.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();c.classList.toggle("flip");}};});
+function fakeHash(s){var hex="0123456789abcdef",out="";for(var i=0;i<64;i++){var h=2166136261;for(var j=0;j<s.length;j++){h=(h^s.charCodeAt(j))>>>0;h=Math.imul(h,16777619)>>>0;h=(h^(i*2654435761))>>>0;}out+=hex[(h>>>(i%28))&15];}return out;}
+function hashDemo(el){document.getElementById("hashOut").textContent=fakeHash(el.value||" ");}
+window.addEventListener("DOMContentLoaded",function(){var hi=document.querySelector(".winput");if(hi)hashDemo(hi);
+  // timeline
+  var tl=document.getElementById("tl");if(tl){var rows=[["08:17–08:19","Se crean los 3 documentos del empleado","Disco"],["09:27:42","Descarga de Factura_Noviembre.pdf.bat","Red (GET) + Disco"],["~09:29","Ejecución: usuario soporte_ti, admin y servicio ActualizadorWin","Disco (4720/4732/7045, Prefetch)"],["09:29:24","Envío del ZIP con los documentos","Red (POST)"]];
+   if(WITHANS){tl.innerHTML='<div class="tlwrap">'+rows.map(function(r){return '<div class="tli"><b>'+r[0]+'</b> — '+r[1]+'<div class="src">Fuente: '+r[2]+'</div></div>';}).join("")+'</div>';}
+   else{tl.innerHTML='<div class="panel" style="margin-top:0"><p style="color:var(--mut);font-size:13px">Completa tú esta línea de tiempo con las horas y fuentes que encuentres (disco y red).</p><table><tr><th>Hora</th><th>Evento</th><th>Fuente</th></tr><tr><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td></tr></table></div>';}}
+});
+function revealExt(b){document.getElementById("dname").textContent="Factura_Noviembre.pdf.bat";document.getElementById("dtype").textContent="Archivo por lotes de Windows (¡es un programa!)";document.getElementById("dicon").textContent="⚙️";document.querySelector('[data-w=dext] .filecard').classList.add("bad");b.disabled=true;b.textContent="Era un .bat disfrazado";}
+function netPlay(k){var g=document.getElementById("pkt"),tx=document.getElementById("ptxt"),n=document.getElementById("netNote");g.style.transition="none";tx.textContent=k==="get"?"GET":"POST";
+  if(k==="get"){g.setAttribute("transform","translate(430,86)");n.innerHTML="<b>GET:</b> el equipo pide y <b>descarga</b> el archivo desde el atacante.";requestAnimationFrame(function(){g.style.transition="transform 1.6s ease, opacity .3s";g.style.opacity=1;g.setAttribute("transform","translate(170,86)");});}
+  else{g.setAttribute("transform","translate(170,86)");n.innerHTML="<b>POST:</b> el equipo <b>envía</b> el ZIP robado hacia el atacante.";requestAnimationFrame(function(){g.style.transition="transform 1.6s ease, opacity .3s";g.style.opacity=1;g.setAttribute("transform","translate(430,86)");});}
+  setTimeout(function(){g.style.opacity=0;},1700);}
+</script>
+</body></html>
